@@ -10,4 +10,5 @@ public class LedgerApplication {
 		java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Asia/Kolkata"));
 		SpringApplication.run(LedgerApplication.class, args);
 	}
+
 }
