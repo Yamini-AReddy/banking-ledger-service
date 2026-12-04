@@ -1,0 +1,20 @@
+### Create customer (expect 201)
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{"name": "Yamini", "email": "yamini@example.com"}
+
+
+### Invalid input (expect 400)
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{"name": "", "email": "not-an-email"}
+
+
+
+### Get customer (expect 200)
+GET http://localhost:8080/customers/01df1786-b5d3-4554-8547-b7f340c5d64d
+
+### Unknown customer (expect 404)
+GET http://localhost:8080/customers/00000000-0000-0000-0000-000000000000
