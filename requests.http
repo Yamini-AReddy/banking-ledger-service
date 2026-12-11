@@ -18,3 +18,28 @@ GET http://localhost:8080/customers/01df1786-b5d3-4554-8547-b7f340c5d64d
 
 ### Unknown customer (expect 404)
 GET http://localhost:8080/customers/00000000-0000-0000-0000-000000000000
+
+
+### Create account (expect 201)
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"customerId": "01df1786-b5d3-4554-8547-b7f340c5d64d", "currency": "INR"}
+
+### Unknown customer (expect 404)
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"customerId": "00000000-0000-0000-0000-000000000000", "currency": "INR"}
+
+### Bad currency (expect 400)
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"customerId": "01df1786-b5d3-4554-8547-b7f340c5d64d", "currency": "inr"}
+
+### Get account (expect 200)
+GET http://localhost:8080/accounts/5fbadda1-96df-443d-81fe-0ca1bd6ceb4c
+
+### Unknown account (expect 404)
+GET http://localhost:8080/accounts/00000000-0000-0000-0000-000000000000
