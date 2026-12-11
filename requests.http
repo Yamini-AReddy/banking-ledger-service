@@ -43,3 +43,9 @@ GET http://localhost:8080/accounts/5fbadda1-96df-443d-81fe-0ca1bd6ceb4c
 
 ### Unknown account (expect 404)
 GET http://localhost:8080/accounts/00000000-0000-0000-0000-000000000000
+
+### Account history (expect 200, empty at first)
+GET http://localhost:8080/accounts/5fbadda1-96df-443d-81fe-0ca1bd6ceb4c/transactions?page=0&size=20
+
+### History for unknown account (expect 404)
+GET http://localhost:8080/accounts/00000000-0000-0000-0000-000000000000/transactions
